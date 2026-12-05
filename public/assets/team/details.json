@@ -1,0 +1,29 @@
+{
+    "om-pandey": {
+        "name": "Om Pandey",
+        "role":"Leader,System Architect,Frontend",
+        "image":"om.jpg",
+        "github":"https://github.com/lokiverse-devil" 
+    },
+    "ashish-sharma": {
+        "name": "Ashish Sharma",
+        "role":"Chatbot,Backend",
+        "image":"ashish.jpg",
+        "github":"https://github.com/rexcode0"
+    },
+    "tanuja-kurya":{
+        "name":"Tanuja Kurya",
+        "role":"Asset-management,documentation,Supabase",
+        "image":"tanuja-kurya.jpg"
+    },
+    "pushpanjali-rawat":{
+        "name":"Pushpanjali Rawat",
+        "role":"database,documentation",
+        "image":"pushpanjali-rawat.jpg"
+    },
+    "anshika-gulati":{
+        "name":"Anshika Gulati",
+        "role":"database,asset-management",
+        "image":"anshika-gulati.jpg"
+    }
+}
