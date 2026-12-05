@@ -1,0 +1,329 @@
+================================================================================
+AIMS (Academic Infrastructure Management System) — Complete Project Walkthrough
+================================================================================
+Institution : Academic IT Block, UGIP Kashipur (CSE, IT, Electronics)
+Repository  : AIMS (Next.js Full-Stack Web App + Supabase Backend)
+File        : AIMS_PROJECT_WALKTHROUGH.txt
+
+--------------------------------------------------------------------------------
+1. WHAT THIS PROJECT DOES
+--------------------------------------------------------------------------------
+AIMS digitizes academic operations and campus navigation for the Academic IT
+Block at UGIP Kashipur across three diploma engineering departments:
+  - CSE  (Computer Science Engineering)
+  - IT   (Information Technology)
+  - ELEX (Electronics Engineering)
+
+It provides:
+  1) Public showcase pages for the IT Block, departments, labs, faculty intro
+     videos, alumni ventures, and live campus notices.
+  2) An intelligent campus-navigation & FAQ chatbot with video walkthroughs.
+  3) Role-based authenticated portals for Students, Teachers, and Admins:
+       - Students : Timetable, Unit Test Marks, Semester Results link,
+                    Study Resources, Lab status, Help-desk Tickets,
+                    Printable Digital ID Card, Notices, Profile.
+       - Teachers : Timetable CRUD, CSV Uploads (Students & Unit Test Marks),
+                    Resource uploads, Student registry & pending approvals,
+                    Lab availability toggle, Notice publishing, Ticket handling.
+       - Admins   : User directory, Teacher registration access-key generator,
+                    Direct database record updates (allowlisted tables).
+
+--------------------------------------------------------------------------------
+2. TECH STACK & WHAT IS USED WHERE
+--------------------------------------------------------------------------------
+Core Framework & Runtime:
+  - Next.js (^15.5.7, App Router)  : Routing, pages, SSR/CSR, and API routes.
+  - React (19.2.0) + TypeScript (^5): Component UI & static typing.
+  - Node.js (engines: "26.x")       : Server/build runtime on Vercel.
+
+Styling, UI & Motion:
+  - Tailwind CSS v4 (@tailwindcss/postcss) + tw-animate-css
+  - Custom CSS design tokens & surface classes in src/app/globals.css
+  - Framer Motion (^12.23.24)       : Smooth transitions and motion effects.
+  - Lucide React (^0.554.0)         : Icons across pages and dashboards.
+  - Radix UI primitives             : Accessible UI building blocks (src/components/ui/).
+  - next-themes (^0.4.6)            : Light / Dark theme switching.
+  - Google Fonts (next/font/google) : Geist, Geist Mono, Playfair Display.
+
+Backend, Database, Auth & Storage (Supabase):
+  - @supabase/supabase-js (^2.100.0): Single backend platform used in production.
+  - Supabase Auth                   : Email + password login & signup.
+  - Supabase PostgreSQL + RLS       : All structured academic data & row security.
+  - Supabase Realtime               : Live dashboard notification badges.
+  - Supabase Storage                : Public/authenticated buckets for PDFs,
+                                      student/teacher photos, and guide/intro videos.
+
+Chatbot Engine:
+  - Primary (Active in Production) : Pure TypeScript fuzzy token-set matcher
+                                      (src/lib/chatbotMatcher.ts) over
+                                      src/lib/chatbotData.json, used by both
+                                      ChatbotWidget and POST /api/chat.
+  - Optional Botpress Embed         : src/components/botpress-chat.tsx (only active
+                                      if Botpress env vars are configured).
+  - Legacy/Optional Python Server   : backend/ (FastAPI + Uvicorn + RapidFuzz).
+                                      NOT deployed on Vercel and NOT required.
+                                      Kept only for optional local testing if
+                                      NEXT_PUBLIC_API_URL is set.
+
+--------------------------------------------------------------------------------
+3. HIGH-LEVEL ARCHITECTURE & HOW DATA FLOWS
+--------------------------------------------------------------------------------
+[Browser / React Client]
+   |
+   |-- Direct Supabase SDK calls (src/api/* & src/lib/supabaseClient.ts)
+   |      -> Auth (login, signup, session)
+   |      -> PostgreSQL queries (timetables, marks, notices, tickets, labs, etc.)
+   |      -> Storage uploads/downloads (resources, photos, videos)
+   |      -> Realtime subscriptions (live badge counters in dashboards)
+   |
+   |-- Local / Next.js Chatbot Engine
+   |      -> ChatbotWidget calls matchChatbotFaq() locally in TypeScript
+   |         (only tries NEXT_PUBLIC_API_URL/chat first if env var is set)
+   |      -> POST /api/chat also uses matchChatbotFaq()
+   |
+   |-- Next.js Admin API Routes (src/app/api/admin/*)
+          -> Called by /dashboard/admin with Authorization: Bearer <JWT>
+          -> Verified by withAdminAuth() in src/lib/admin/middleware.ts
+          -> Checks Supabase Auth token + users.role === 'admin'
+
+IMPORTANT NOTE ON PYTHON BACKEND (backend/):
+  - Previously, backend/main.py (FastAPI) handled /chat and CSV parsing.
+  - In the current app, CSV uploads are parsed directly in the browser and
+    inserted into Supabase (src/api/marks.ts and src/api/pendingRegistrations.ts),
+    and the chatbot runs natively in TypeScript (src/lib/chatbotMatcher.ts).
+  - Vercel only builds Next.js (`next build`), so backend/ is not deployed.
+
+--------------------------------------------------------------------------------
+4. DIRECTORY & KEY FILE MAP
+--------------------------------------------------------------------------------
+Root Configuration & SQL:
+  - package.json                 : Scripts (dev, build, start, lint) & Node 26.x.
+  - next.config.ts               : Image remotePatterns, build config.
+  - .env.local.example           : Required & optional environment variables.
+  - scripts/check-chatbot-server.mjs : Pre-dev check script run by `npm run dev`.
+  - *.sql & migrations/          : Supabase SQL setup, seed & RLS scripts:
+      * supabase_migration.sql (branches & UBTER subjects seed)
+      * supabase_enhancements.sql (profile columns, storage & table RLS policies)
+      * supabase_signup_fix.sql, add_student_email.sql, seed_labs.sql,
+        timetable_entries_migration.sql, data_cleanup.sql,
+        migrations/create_pending_registrations.sql
+
+App Pages (src/app/):
+  - layout.tsx                   : Loads fonts & ThemeProvider.
+  - globals.css                  : Light/dark OKLCH theme tokens & .aims-* classes.
+  - page.tsx                     : Public homepage (Hero video, IT Block intro,
+                                   CSE/IT/ELEX cards, Hackathon & IT Alumni
+                                   achievers, Facilities, Labs, Leadership,
+                                   Live Notice Board, Team, Footer, Chatbot).
+  - branches/cse/page.tsx        : CSE department details, HOD, faculty, labs, syllabus.
+  - branches/it/page.tsx         : IT department details + IT Alumni Achievers.
+  - branches/elex/page.tsx       : ELEX department details, HOD, faculty, labs.
+  - login/page.tsx               : Roll number or email login + role redirect.
+  - signup/page.tsx              : Student (roll-no gated) & Teacher (key gated) signup.
+  - dashboard/student/page.tsx   : Student portal (9 sections + realtime badges).
+  - dashboard/teacher/page.tsx   : Teacher portal (7 sections + realtime badges).
+  - dashboard/admin/page.tsx     : Admin console (4 tabs via /api/admin/*).
+  - instrumentation.ts           : Server startup console check for Supabase & API URL.
+
+Next.js API Route Handlers (src/app/api/):
+  - chat/route.ts                : POST /api/chat (uses matchChatbotFaq).
+  - admin/auth/login/route.ts    : POST /api/admin/auth/login.
+  - admin/users/route.ts         : GET  /api/admin/users.
+  - admin/users/[id]/route.ts    : PUT/PATCH user updates.
+  - admin/keys/route.ts          : GET  /api/admin/keys, POST /api/admin/keys.
+  - admin/keys/[id]/route.ts     : DELETE /api/admin/keys/[id].
+  - admin/database/route.ts      : PUT  /api/admin/database (allowlisted tables).
+
+Client Data Layer (src/api/ & src/services/):
+  - api/auth.ts                  : loginUser (supports roll_no RPC lookup),
+                                   signupStudent, signupTeacher, getCurrentUser,
+                                   logoutUser, onAuthStateChange.
+  - api/users.ts                 : Profile read/update (students, teachers, users),
+                                   fetchStudentList, uploadStudentsCSV wrapper.
+  - api/pendingRegistrations.ts  : CSV upload into pending_registrations, approve/reject.
+  - api/marks.ts                 : fetchStudentMarks, client-side uploadMarksCSV.
+  - api/resources.ts             : fetchResources, uploadResource (Storage + DB),
+                                   uploadTimetable, fetchTimetable.
+  - api/timetable_entries.ts     : Structured timetable CRUD (teacher & student views).
+  - api/timetable.ts             : Notices CRUD (fetchNotices, fetchGeneralNotices,
+                                   postNotice, updateNotice, deleteNotice).
+  - api/labs.ts                  : fetchLabsByDepartment, toggleLabStatus.
+  - api/tickets.ts               : Complaint tickets CRUD & role-enforced statuses.
+  - api/subjects.ts              : Branches + subjects nested query, teacher subjects.
+  - api/faculty.ts               : Faculty queries & intro video upload.
+  - services/authService.ts      : Thin wrapper over api/auth.ts.
+  - services/resourceService.ts  : Thin wrapper over api/resources.ts.
+  - services/csvService.ts       : Legacy Python CSV service (unused in UI).
+
+Shared Components & Libraries:
+  - components/navbar.tsx        : Fixed top navigation, theme toggle, session menu.
+  - components/chatbot-widget.tsx: Floating chat UI + navigation video player.
+  - components/branch-page-template.tsx : Reusable template for /branches/*.
+  - components/it-achievers.tsx  : IT alumni venture cards.
+  - components/theme-toggle.tsx  : Light/Dark mode button.
+  - lib/supabaseClient.ts        : Supabase client + bucket constants.
+  - lib/constants.ts             : BRANCH_MAP (CSE, IT, ELEX, CIVIL, MECH).
+  - lib/chatbotData.json         : FAQ entries, keywords, video filenames, links.
+  - lib/chatbotMatcher.ts        : Fuzzy token-set matcher + branch disambiguation.
+  - lib/admin/middleware.ts      : Bearer JWT + admin role verification.
+  - lib/admin/services/*         : user-service.ts, key-service.ts, db-service.ts.
+
+--------------------------------------------------------------------------------
+5. HOW AUTHENTICATION & REGISTRATION WORK
+--------------------------------------------------------------------------------
+A. Student Signup (/signup -> api/auth.ts -> signupStudent):
+   1. A teacher must first upload the student's roll number via CSV into the
+      `pending_registrations` table (roll_no, name, semester, branch, status).
+   2. Student enters Roll Number, Email, and Password (min 8 chars).
+   3. App checks `pending_registrations` for that roll_no and verifies it is
+      not already `approved` or `rejected`.
+   4. Calls `supabase.auth.signUp()` with the student's real email.
+   5. Inserts profile into `users` (role='student'), upserts into `students`,
+      and marks `pending_registrations.status = 'approved'`.
+   6. Redirects to /dashboard/student.
+
+B. Teacher Signup (/signup -> api/auth.ts -> signupTeacher):
+   1. Teacher obtains an unused access key (generated in /dashboard/admin).
+   2. App checks `teacher_keys` table to verify key exists and `used === false`.
+   3. Calls `supabase.auth.signUp()`, inserts into `users` (role='teacher')
+      and `teachers`, and marks `teacher_keys.used = true, used_by = userId`.
+   4. Redirects to /dashboard/teacher.
+
+C. Login (/login -> api/auth.ts -> loginUser):
+   - Accepts either an Email OR a Roll Number.
+   - If input has no "@", calls Supabase RPC `get_student_email_by_roll` to
+     resolve the roll number to the student's email before calling
+     `supabase.auth.signInWithPassword()`.
+   - Reads `users.role` and routes to /dashboard/student, /dashboard/teacher,
+     or /dashboard/admin.
+
+--------------------------------------------------------------------------------
+6. HOW EACH DASHBOARD WORKS
+--------------------------------------------------------------------------------
+1) Student Dashboard (/dashboard/student):
+   - Timetable      : Fetches `timetable_entries` for student's branch & semester,
+                      grouped by weekday tabs (Monday-Saturday).
+   - Unit Test Marks: Fetches `unit_test_marks` by roll_no with subject filter
+                      and color-coded percentage bars.
+   - Semester Result: Displays semester progress & link to UBTER (ubterex.in).
+   - Resources      : Lists study files from `resources` filtered by branch &
+                      semester (including "All" semester items) with downloads.
+   - Labs           : Live status ("Ready" / "In Use") from `labs` table.
+   - Complaints     : Student creates tickets (`Pending`). Teachers can move
+                      them to `In Progress`. Only the student can mark their
+                      ticket `Resolved`, and resolved tickets can be deleted.
+   - Digital ID Card: Live preview card + "Export Verification ID" popup window
+                      formatted for 86mm x 140mm print / Save as PDF.
+   - Notifications  : Fetches `notices` targeted to All/General, branch, year,
+                      or specific semester.
+   - Profile        : Edit phone/email and upload avatar to `student-photos` bucket.
+   - Realtime       : Listens to Postgres INSERT/UPDATE events on `notices`,
+                      `tickets`, `timetable_entries`, and `resources` to show
+                      unread badge dots in the sidebar.
+
+2) Teacher Dashboard (/dashboard/teacher):
+   - Timetable      : Create, edit, and delete class slots in `timetable_entries`
+                      (branch, semester, day, time, subject, room, class_name).
+   - Upload / CSV   :
+       * Study Material upload -> uploads file to `resources` Storage bucket
+         and inserts metadata row into `resources` table.
+       * Marks CSV upload -> parses `roll_no,subject,marks,semester` in the
+         browser and inserts rows directly into `unit_test_marks`.
+       * Student List CSV upload -> parses `roll_no,name,semester,branch` in
+         the browser and upserts into `pending_registrations` (with pending
+         approval controls).
+   - Student List   : Filterable student directory + CSV export.
+   - Labs           : Toggle lab availability (`available: true/false`) in `labs`.
+   - Notices        : Post, edit, delete targeted notices (General Campus,
+                      All, Year, or Semester) with optional file attachments.
+   - Tickets        : View department complaints and update status to `In Progress`.
+   - Profile        : Manage assigned subjects (from `branches` & `subjects`),
+                      profile info, and photo upload (`teacher-photos` bucket).
+
+3) Admin Dashboard (/dashboard/admin):
+   - Uses JWT from `supabase.auth.getSession()` in Authorization Bearer header.
+   - Overview       : Total registered users, access keys count, DB status.
+   - User Directory : Lists all rows from `users` via GET /api/admin/users.
+   - Access Keys    : Generates `TEACH-XXXX` keys (POST /api/admin/keys), lists
+                      claimants, and deletes keys (DELETE /api/admin/keys/[id]).
+   - Database Core  : Controlled JSON update tool (PUT /api/admin/database)
+                      restricted to allowlisted tables:
+                      users, students, teachers, branches, labs, teacher_keys.
+
+--------------------------------------------------------------------------------
+7. HOW THE CHATBOT WORKS (src/lib/chatbotMatcher.ts)
+--------------------------------------------------------------------------------
+1. User sends a message in `ChatbotWidget` (floating bottom-right button on
+   homepage and branch pages).
+2. If `NEXT_PUBLIC_API_URL` is configured and reachable, it tries POST /chat;
+   otherwise (default in Vercel deployment), it runs `matchChatbotFaq(input)`.
+3. Matching pipeline inside `matchChatbotFaq()`:
+   - Normalizes text (lowercase, removes punctuation, collapses spaces).
+   - Checks whole-word/whole-phrase containment (` 88 + token bonus `), so
+     short tokens like "it" or "hi" do not match inside "visit" or "which".
+   - Strips filler stop-words ("who", "is", "the", "of", "where", "are", etc.)
+     and computes token coverage using Damerau-Levenshtein similarity (handles
+     word reordering like "who is hod of cse" <-> "cse hod" and minor typos
+     like "hdo" -> "hod", "facutly" -> "faculty", "timetabel" -> "timetable").
+   - Applies branch disambiguation: if the user explicitly mentions CSE, IT, or
+     ELEX, answers belonging to a different branch are penalized (-40).
+   - If the top FAQ score >= 70, returns the answer, optional navigation video
+     (streamed from Supabase `guide-videos` bucket), and optional page link;
+     otherwise returns `chatbotData.defaultResponse`.
+
+--------------------------------------------------------------------------------
+8. SUPABASE TABLES & STORAGE BUCKETS SUMMARY
+--------------------------------------------------------------------------------
+PostgreSQL Tables:
+  - users                  : Core user profile & role ('student'|'teacher'|'admin')
+  - students               : Student records (roll_no, name, branch, semester, etc.)
+  - teachers               : Teacher records (id, name, department, subjects[], etc.)
+  - pending_registrations  : Pre-approved student CSV entries awaiting signup
+  - teacher_keys           : Single-use registration keys for teachers
+  - branches               : Department codes ('05' CSE, '12' IT, '09' ELEX)
+  - subjects               : UBTER curriculum subjects linked to branch_code
+  - labs                   : Departmental labs & availability flags
+  - timetable_entries      : Structured weekly schedule slots
+  - timetables             : Legacy/PDF timetable records
+  - unit_test_marks        : Student unit test scores
+  - resources              : Uploaded notes, manuals, and PDFs metadata
+  - notices                : General and branch/semester-targeted announcements
+  - tickets                : Student support/infrastructure complaint tickets
+
+Database RPC:
+  - get_student_email_by_roll(p_roll_no) : Resolves roll number to auth email.
+
+Storage Buckets:
+  - resources              : Study materials & archived CSVs
+  - student-photos         : Student profile / ID card avatars
+  - teacher-photos         : Faculty profile avatars
+  - faculty-videos         : Faculty introduction videos
+  - guide-videos           : Chatbot campus navigation walkthrough videos
+  - timetables             : Timetable file uploads
+
+--------------------------------------------------------------------------------
+9. ENVIRONMENT VARIABLES & RUNNING LOCALLY / DEPLOYING
+--------------------------------------------------------------------------------
+Required in .env.local (local) and Vercel Project Settings (production):
+  NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+  NEXT_PUBLIC_SUPABASE_ANON_KEY=<supabase-anon-public-key>
+
+Optional:
+  NEXT_PUBLIC_API_URL=http://localhost:8000     (only if running Python backend)
+  NEXT_PUBLIC_BOTPRESS_CLIENT_ID=...            (only if using Botpress embed)
+  NEXT_PUBLIC_BOTPRESS_BOT_ID=...
+
+Local Commands:
+  npm install       # Install Node dependencies
+  npm run dev       # Runs scripts/check-chatbot-server.mjs + next dev --turbopack
+  npm run build     # Production build (`next build`)
+  npm run start     # Start production server (`next start`)
+  npm run lint      # Run ESLint
+
+Deployment (Vercel):
+  - Framework Preset: Next.js
+  - Node.js Engine  : "26.x" (configured in package.json & package-lock.json)
+  - Build Command   : `next build`
+  - Only the Next.js app (frontend + /api/* routes) is deployed to Vercel;
+    all persistence, auth, realtime, and media storage run on Supabase.
+================================================================================
