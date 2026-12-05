@@ -129,42 +129,42 @@ export function BranchPageTemplate({
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors mb-8"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-zinc-950/55 backdrop-blur-md border border-white/15 text-xs font-medium text-white/90 hover:bg-zinc-950/75 transition-colors mb-6"
           >
-            <ArrowLeft size={14} />
+            <ArrowLeft size={13} />
             Back to Home
           </Link>
 
-          <div className="flex flex-col lg:flex-row gap-10 items-start">
+          <div className="flex flex-col lg:flex-row gap-8 items-start">
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
+              transition={{ duration: 0.5 }}
               className="flex-1"
             >
-              <div className="p-10 rounded-[2.5rem] aims-glass-card dark bg-black/60 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.6)] inline-block max-w-[95%]">
-                <div className="inline-flex items-center gap-3 mb-6 bg-white/10 px-4 py-2 rounded-2xl border border-white/20 shadow-inner">
-                  <div className="w-8 h-8 rounded-xl bg-white flex items-center justify-center">
-                    <Icon size={18} className="text-black" />
+              <div className="p-8 sm:p-10 rounded-3xl bg-zinc-950/65 backdrop-blur-xl border border-white/15 shadow-2xl max-w-3xl">
+                <div className="inline-flex items-center gap-2.5 mb-5 bg-white/10 px-3.5 py-1.5 rounded-xl border border-white/15">
+                  <div className="w-7 h-7 rounded-lg bg-white flex items-center justify-center">
+                    <Icon size={16} className="text-zinc-900" />
                   </div>
                   <span className="text-xs font-bold uppercase tracking-widest text-white">{name}</span>
                 </div>
 
-                <h1 className="text-5xl lg:text-6xl font-serif font-bold text-white mb-6 leading-[1.1] drop-shadow-md">{fullName}</h1>
-                <p className="text-2xl text-white/90 font-bold mb-6 italic leading-relaxed text-primary/90 shadow-primary/20">{tagline}</p>
-                <p className="text-lg text-white/70 leading-relaxed font-medium">{about}</p>
+                <h1 className="text-4xl lg:text-5xl font-serif font-bold text-white mb-4 leading-[1.1]">{fullName}</h1>
+                <p className="text-lg sm:text-xl text-white/90 font-medium mb-4 italic leading-relaxed">{tagline}</p>
+                <p className="text-base text-white/75 leading-relaxed">{about}</p>
               </div>
 
-              <div className="flex flex-wrap gap-3 mt-8">
+              <div className="flex flex-wrap gap-3 mt-6">
                 <Link
                   href="/signup"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-medium text-sm shadow-md hover:shadow-lg hover:shadow-primary/25 hover:-translate-y-0.5 transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-zinc-900 font-semibold text-sm shadow-md hover:bg-zinc-100 transition-colors"
                 >
                   Join Department
                 </Link>
                 <Link
                   href="/login"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border text-foreground font-medium text-sm hover:border-primary/40 transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-950/55 backdrop-blur-md border border-white/20 text-white font-medium text-sm hover:bg-zinc-950/75 transition-colors"
                 >
                   Access Resources <ChevronRight size={14} />
                 </Link>
@@ -173,15 +173,15 @@ export function BranchPageTemplate({
 
             {/* Highlights */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 0, x: 16 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.55, delay: 0.1 }}
-              className="grid grid-cols-2 gap-3 min-w-[280px]"
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="grid grid-cols-2 gap-3 min-w-[270px] w-full lg:w-auto"
             >
               {highlights.map(({ label, value }) => (
-                <div key={label} className="p-5 rounded-[1.5rem] aims-glass-card text-center hover:aims-glass-card-hover">
-                  <p className="text-3xl font-bold text-primary drop-shadow-sm">{value}</p>
-                  <p className="text-xs font-medium text-muted-foreground mt-1 uppercase tracking-widest">{label}</p>
+                <div key={label} className="p-5 rounded-2xl bg-zinc-950/60 backdrop-blur-xl border border-white/15 text-center shadow-lg">
+                  <p className="text-2xl sm:text-3xl font-bold text-white tabular-nums">{value}</p>
+                  <p className="text-[11px] font-medium text-white/70 mt-1 uppercase tracking-widest">{label}</p>
                 </div>
               ))}
             </motion.div>
@@ -301,13 +301,11 @@ export function BranchPageTemplate({
             {faculty.map((f: FacultyMember, i: number) => (
               <motion.div
                 key={f.name}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-                viewport={{ once: true }}
-                className="group relative aims-glass-card hover:aims-glass-card-hover rounded-[3rem] overflow-hidden transition-all duration-500 shadow-md"
+                className="group relative aims-glass-card hover:aims-glass-card-hover rounded-3xl overflow-hidden transition-all duration-300 shadow-md"
               >
                 <div className="grid md:grid-cols-2 lg:grid-cols-5 items-stretch min-h-[320px]">
                   {/* Info Column */}
@@ -407,7 +405,7 @@ export function BranchPageTemplate({
                           : "bg-red-500/10 text-red-500 border-red-500/20"
                         }`}
                     >
-                      {lab.available ? "Optimized & Ready" : "Maintenace/In Use"}
+                      {lab.available ? "Optimized & Ready" : "Maintenance / In Use"}
                     </span>
                   </div>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-4">{lab.description}</p>
@@ -499,9 +497,9 @@ export function BranchPageTemplate({
                   <GraduationCap size={40} className="drop-shadow-sm" />
                 </div>
                 <h3 className="text-3xl font-serif font-bold text-foreground mb-4 tracking-tight">Start your diploma journey with us</h3>
-                <p className="text-base text-muted-foreground mb-10 leading-relaxed font-medium">
-                  Enroll in the {name} department to gain access to laboratories, 
-                  , and a network of industry-leading mentors.
+                <p className="text-base text-muted-foreground mb-8 leading-relaxed font-normal">
+                  Enroll in the {name} department to gain access to laboratories,
+                  faculty mentorship, and academic resources.
                 </p>
                 <Link
                   href="/signup"

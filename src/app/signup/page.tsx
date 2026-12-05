@@ -79,15 +79,16 @@ export default function SignupPage() {
   return (
     <div className="min-h-screen bg-background aims-grid-bg">
       {/* Top bar */}
-      <div className="fixed top-0 left-0 right-0 z-50 px-4 py-3 flex items-center justify-between border-b border-border/30 bg-background/60 backdrop-blur-3xl shadow-sm">
-        <Link href="/" className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">
+      <div className="fixed top-0 left-0 right-0 z-50 h-16 px-4 sm:px-6 flex items-center justify-between border-b border-border bg-background/85 backdrop-blur-xl">
+        <Link href="/" className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
           <ArrowLeft size={14} /> Back to Home
         </Link>
-        <div className="flex items-center gap-2">
-          <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center overflow-hidden border border-primary/20 shadow-sm">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center overflow-hidden border border-border shadow-xs">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/assets/college/logo.png" alt="AIMS Logo" className="w-full h-full object-contain" />
           </div>
-          <span className="font-bold text-sm text-foreground">AIMS</span>
+          <span className="font-serif font-bold text-sm text-foreground">AIMS</span>
         </div>
         <ThemeToggle />
       </div>
@@ -104,16 +105,16 @@ export default function SignupPage() {
           </div>
 
           {/* Role Selector */}
-          <div className="flex gap-3 mb-10 p-2 rounded-[1.5rem] aims-glass-card bg-primary/5">
+          <div className="flex gap-2 mb-6 p-1.5 rounded-2xl bg-muted/60 border border-border">
             {(["student", "teacher"] as Role[]).map((r) => (
               <button
                 key={r}
                 type="button"
                 onClick={() => { setRole(r); setError(null); }}
-                className={`flex-1 flex items-center justify-center gap-2.5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 ${
+                className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${
                   role === r
-                    ? "bg-card text-foreground shadow-sm border-[0.5px] border-white/20 dark:border-white/5"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/30"
+                    ? "bg-background text-foreground shadow-sm border border-border/80"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {r === "student" ? <StudentIcon size={16} /> : <BookOpen size={16} />}
@@ -123,7 +124,7 @@ export default function SignupPage() {
           </div>
 
           {/* Form Card */}
-          <div className="p-8 rounded-[2rem] aims-glass-card shadow-sm space-y-4 relative overflow-hidden">
+          <div className="p-7 sm:p-8 rounded-3xl aims-glass-card shadow-sm space-y-4 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-32 -mt-32 pointer-events-none" />
             <AnimatePresence mode="wait">
               <motion.form

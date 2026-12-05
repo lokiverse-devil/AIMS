@@ -93,24 +93,25 @@ export default function LoginPage() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="w-full max-w-md"
+          transition={{ duration: 0.4 }}
+          className="w-full max-w-md aims-glass-card p-7 sm:p-9 rounded-3xl"
         >
           {/* Logo */}
-          <div className="flex items-center gap-2.5 mb-8">
-            <div className="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-md overflow-hidden border border-primary/20">
+          <div className="flex items-center gap-2.5 mb-7">
+            <div className="w-11 h-11 rounded-xl bg-white flex items-center justify-center shadow-sm overflow-hidden border border-border">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/assets/college/logo.png" alt="AIMS Logo" className="w-full h-full object-contain" />
             </div>
             <div>
-              <p className="font-bold text-foreground leading-none text-lg">AIMS</p>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Academic Portal</p>
+              <p className="font-bold text-foreground leading-none text-base">AIMS</p>
+              <p className="text-[10px] text-muted-foreground uppercase tracking-widest mt-0.5">Academic Portal</p>
             </div>
           </div>
 
-          <h1 className="text-4xl font-serif font-bold text-foreground mb-2">Welcome back</h1>
-          <p className="text-muted-foreground mb-8">
+          <h1 className="text-3xl font-serif font-bold text-foreground mb-1.5">Welcome back</h1>
+          <p className="text-sm text-muted-foreground mb-7">
             Sign in to access your dashboard and academic resources.
           </p>
 

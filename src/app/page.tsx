@@ -386,7 +386,13 @@ export default function HomePage() {
           const u = userData.user;
           const role = u.role;
           const name = (u as any).name || u.email?.split("@")[0] || "User";
-          setDashboardHref(role === "teacher" ? "/dashboard/teacher" : "/dashboard/student");
+          setDashboardHref(
+            role === "admin"
+              ? "/dashboard/admin"
+              : role === "teacher"
+                ? "/dashboard/teacher"
+                : "/dashboard/student"
+          );
           setUserName(name);
           setUserPhoto(u.photo_url || null);
         }
@@ -444,7 +450,7 @@ export default function HomePage() {
       <Navbar />
 
       {/* ─── HERO ──────────────────────────────────────────────── */}
-      <section className="py-24 relative overflow-hidden relative z-10 aims-grid-bg">
+      <section className="relative overflow-hidden z-10 aims-grid-bg">
         {/* Background Video */}
         <video
           className="absolute inset-0 w-full h-full object-cover z-0"
@@ -455,24 +461,24 @@ export default function HomePage() {
           playsInline
         />
 
-        {/* 3D Depth Overlays - Targeted gradient for legibility without obscuring the video */}
-        <div className="absolute inset-y-0 left-0 w-3/4 bg-gradient-to-r from-black/80 via-black/20 to-transparent z-[1]" />
-        <div className="absolute bottom-0 w-full h-32 bg-gradient-to-t from-background via-transparent to-transparent z-[2]" />
+        {/* Depth Overlays */}
+        <div className="absolute inset-0 bg-zinc-950/45 z-[1]" />
+        <div className="absolute inset-y-0 left-0 w-3/4 bg-gradient-to-r from-zinc-950/85 via-zinc-950/40 to-transparent z-[1]" />
+        <div className="absolute bottom-0 w-full h-28 bg-gradient-to-t from-background via-background/30 to-transparent z-[2]" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 pt-36">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 lg:pt-32 lg:pb-24">
           <motion.div
             variants={stagger}
             initial="hidden"
             animate="visible"
-            className="max-w-4xl p-8 md:p-12 rounded-[2.5rem] bg-black/30 backdrop-blur-xl border border-white/10 shadow-2xl relative overflow-hidden group"
+            className="max-w-3xl p-7 sm:p-10 md:p-12 rounded-3xl bg-zinc-950/60 backdrop-blur-xl border border-white/15 shadow-2xl relative overflow-hidden"
           >
-            {/* Inner glow effect */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-white/5 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-white/[0.04] to-transparent pointer-events-none" />
 
-            <motion.div variants={fadeUp} custom={0} className="mb-8">
-              <span className="inline-flex items-center gap-2.5 border border-white/10 bg-white/5 backdrop-blur-md px-4 py-2 rounded-full">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                <span className="text-[10px] font-medium tracking-[0.3em] text-white/70 uppercase">
+            <motion.div variants={fadeUp} custom={0} className="mb-6">
+              <span className="inline-flex items-center gap-2.5 border border-white/15 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span className="text-[11px] font-medium tracking-[0.2em] text-white/85 uppercase">
                   IT Block &nbsp;·&nbsp; UGIP Kashipur &nbsp;·&nbsp; Est. 2005
                 </span>
               </span>
@@ -481,20 +487,21 @@ export default function HomePage() {
             <motion.h1
               variants={fadeUp}
               custom={1}
-              className="text-6xl sm:text-7xl lg:text-8xl font-serif font-bold leading-[1.05] tracking-tight mb-8"
+              className="text-4xl sm:text-6xl lg:text-7xl font-serif font-bold leading-[1.06] tracking-tight mb-6"
             >
-              <span className="text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">IT Block:</span>
+              <span className="text-white">IT Block:</span>
               <br />
-              <span className="text-primary drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">UGIP Kashipur</span>
+              <span className="text-slate-200 font-normal italic">UGIP Kashipur</span>
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
               custom={2}
-              className="text-base sm:text-lg leading-relaxed max-w-xl mb-12 text-white/70 font-normal"
+              className="text-base sm:text-lg leading-relaxed max-w-xl mb-8 text-white/80 font-normal"
             >
-              A centralized system for managing academic schedules, resources,
-              and infrastructure across the CSE, IT, and Electronics departments.
+              A centralized platform for managing academic schedules, faculty
+              resources, and campus infrastructure across the CSE, IT, and
+              Electronics departments.
             </motion.p>
 
             <motion.div
@@ -506,13 +513,13 @@ export default function HomePage() {
                 <>
                   <Link
                     href={dashboardHref}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-[14px] aims-btn-primary font-semibold text-sm transition-all duration-200"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-zinc-900 hover:bg-zinc-100 font-semibold text-sm shadow-lg transition-all duration-200"
                   >
                     Go to Dashboard <ArrowRight size={15} />
                   </Link>
-                  <div className="inline-flex items-center gap-3 px-4 py-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur text-white/80 font-medium text-sm">
+                  <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl border border-white/15 bg-white/10 backdrop-blur text-white/90 font-medium text-sm">
                     {userPhoto && (
-                      <div className="w-6 h-6 rounded-lg overflow-hidden border border-primary/20">
+                      <div className="w-6 h-6 rounded-lg overflow-hidden border border-white/20">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={userPhoto} alt="User" className="w-full h-full object-cover" />
                       </div>
@@ -524,13 +531,13 @@ export default function HomePage() {
                 <>
                   <Link
                     href="/login"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-[14px] aims-btn-primary font-semibold text-sm transition-all duration-200"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-zinc-900 hover:bg-zinc-100 font-semibold text-sm shadow-lg transition-all duration-200"
                   >
                     Access Dashboard <ArrowRight size={15} />
                   </Link>
                   <Link
                     href="/signup"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur text-white/70 font-medium text-sm hover:bg-white/10 hover:text-white transition-all duration-200"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/20 bg-white/10 backdrop-blur text-white font-medium text-sm hover:bg-white/15 transition-all duration-200"
                   >
                     Create Account <ChevronRight size={15} />
                   </Link>
@@ -542,35 +549,22 @@ export default function HomePage() {
             <motion.div
               variants={fadeUp}
               custom={4}
-              className="mt-16 flex flex-wrap items-center gap-0 border-t border-white/10 pt-8"
+              className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-white/15 pt-7"
             >
               {[
                 { value: "350+", label: "Students" },
                 { value: "9", label: "Faculty" },
                 { value: "6", label: "Labs" },
                 { value: "3", label: "Branches" },
-              ].map((stat, i) => (
-                <div key={stat.label} className="flex items-center">
-                  <div className="px-6 py-4 flex flex-col">
-                    <span className="text-2xl font-bold text-white tracking-tight">{stat.value}</span>
-                    <span className="text-[10px] font-medium text-white/40 uppercase tracking-widest mt-0.5">{stat.label}</span>
-                  </div>
-                  {i < 3 && <div className="w-px h-8 bg-white/10" />}
+              ].map((stat) => (
+                <div key={stat.label} className="flex flex-col">
+                  <span className="text-2xl font-bold text-white tracking-tight tabular-nums">{stat.value}</span>
+                  <span className="text-[11px] font-medium text-white/60 uppercase tracking-widest mt-0.5">{stat.label}</span>
                 </div>
               ))}
             </motion.div>
           </motion.div>
         </div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        >
-          <span className="text-[9px] tracking-[0.3em] text-white/30 uppercase">Scroll</span>
-          <div className="w-px h-6 rounded-full bg-gradient-to-b from-white/20 to-transparent" />
-        </motion.div>
       </section>
 
       {/* ─── IT BLOCK INTRO ────────────────────────────────────── */}
@@ -594,10 +588,10 @@ export default function HomePage() {
                 environment.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-8">
-                AIMS digitizes the entire infrastructure —faculty schedules and student resources —
+                AIMS digitizes the entire infrastructure — faculty schedules and student resources —
                 ensuring smooth day-to-day academic operations.
               </p>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {[
                   { icon: Building2, label: "2 Floors" },
                   { icon: Users, label: "350 Students" },
@@ -605,47 +599,43 @@ export default function HomePage() {
                 ].map(({ icon: Icon, label }) => (
                   <div
                     key={label}
-                    className="flex items-center gap-4 py-4 px-2 border-b border-border/40 last:border-0"
+                    className="flex items-center gap-3 p-3.5 rounded-2xl aims-glass-card"
                   >
-                    <div className="w-10 h-10 rounded-xl aims-glass-card flex items-center justify-center">
-                      <Icon size={18} className="text-foreground" />
+                    <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <Icon size={16} className="text-primary" />
                     </div>
-                    <span className="text-base font-medium text-foreground">{label}</span>
+                    <span className="text-sm font-semibold text-foreground">{label}</span>
                   </div>
                 ))}
               </div>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.2, ease: "easeOut" }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
               viewport={{ once: true }}
               className="relative"
             >
-              <motion.div
-                animate={{ y: [0, -15, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                className="aspect-video lg:aspect-[4/5] rounded-[2.5rem] bg-white dark:bg-zinc-950 border border-border overflow-hidden relative group p-2 shadow-2xl"
-              >
-                <div className="absolute inset-2 rounded-[2rem] overflow-hidden">
-                  <img src="/assets/college/it_block.jpeg" alt="IT Block" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[2000ms] ease-out group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-tr from-black/60 to-transparent mix-blend-overlay" />
-                  <div className="absolute inset-x-0 bottom-0 p-8 pt-24 bg-gradient-to-t from-black/80 via-black/40 to-transparent">
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="p-3 rounded-[14px] aims-glass-card bg-white/10 flex items-center justify-center">
-                        <Building2 size={24} className="text-white drop-shadow-sm" />
+              <div className="aspect-video lg:aspect-[4/5] rounded-3xl bg-card border border-border overflow-hidden relative group p-2 shadow-xl">
+                <div className="absolute inset-2 rounded-2xl overflow-hidden">
+                  <img src="/assets/college/it_block.jpeg" alt="IT Block" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-7">
+                    <div className="flex items-center gap-3 mb-1.5">
+                      <div className="p-2.5 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center">
+                        <Building2 size={20} className="text-white" />
                       </div>
                       <p className="text-2xl font-serif font-bold text-white tracking-tight">Academic IT Block</p>
                     </div>
-                    <p className="text-sm text-white/70 font-medium ml-1">Equipped for excellence since 2005</p>
+                    <p className="text-sm text-white/80 font-medium">Equipped for excellence since 2005</p>
                   </div>
                 </div>
-              </motion.div>
-              {/* Decorative side element */}
-              <div className="absolute -bottom-6 -right-6 w-32 h-32 rounded-[2rem] aims-glass-card bg-card/60 flex flex-col items-center justify-center z-20">
-                <Award size={28} className="text-foreground mb-2" />
-                <span className="text-xs font-bold text-foreground focus-visible uppercase tracking-widest">Est. 2005</span>
+              </div>
+              {/* Heritage stamp */}
+              <div className="hidden sm:flex absolute -bottom-4 -right-4 px-5 py-3.5 rounded-2xl aims-glass-card items-center gap-2.5 z-20 shadow-lg">
+                <Award size={20} className="text-primary" />
+                <span className="text-xs font-bold text-foreground uppercase tracking-widest">Est. 2005</span>
               </div>
             </motion.div>
           </div>
@@ -654,12 +644,12 @@ export default function HomePage() {
       <div className="h-24 bg-gradient-to-b from-muted/30 to-muted/20" />
 
       {/* ─── BRANCHES ──────────────────────────────────────────── */}
-      <section className="py-20 bg-muted/20 relative border-t border-border/50">
+      <section className="py-20 bg-muted/20 relative border-t border-border/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-20">
+          <div className="text-center mb-14 flex flex-col items-center">
             <SectionLabel>Our Specializations</SectionLabel>
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground tracking-tight">Engineering Departments</h2>
-            <p className="text-muted-foreground mt-4 text-lg max-w-lg mx-auto">Three focused programs, one integrated block.</p>
+            <p className="text-muted-foreground mt-3 text-base sm:text-lg max-w-lg mx-auto">Three focused programs, one integrated block.</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
@@ -728,21 +718,21 @@ export default function HomePage() {
               viewport={{ once: true }}
               className="relative order-2 lg:order-1"
             >
-              <div className="aspect-[16/10] rounded-[2.5rem] overflow-hidden bg-card border border-primary/20 shadow-xl relative group">
-                <img src="/assets/college/hackathon_winner.jpeg" alt="Hackathon Winners" className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+              <div className="aspect-[16/10] rounded-3xl overflow-hidden bg-card border border-border shadow-xl relative group">
+                <img src="/assets/college/hackathon_winner.jpeg" alt="Hackathon Winners" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-8">
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest mb-4 shadow-sm">
+                <div className="absolute bottom-0 left-0 right-0 p-7">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-zinc-900 text-[10px] font-bold uppercase tracking-widest mb-3 shadow-sm">
                     <Crown size={12} /> 1st Position
                   </div>
-                  <h3 className="text-2xl font-bold text-white mb-2 tracking-tight">State Level Hackathon Champions</h3>
-                  <p className="text-sm text-white/70 font-medium">CSE Department · Rajat Jayanti Samaroh</p>
+                  <h3 className="text-2xl font-bold text-white mb-1.5 tracking-tight">State Level Hackathon Champions</h3>
+                  <p className="text-sm text-white/75 font-medium">CSE Department · Rajat Jayanti Samaroh</p>
                 </div>
               </div>
-              {/* Floating Badge */}
-              <div className="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-slate-900 border-4 border-background flex flex-col items-center justify-center shadow-2xl z-20">
-                <span className="text-xl font-bold text-white">#1</span>
-                <span className="text-[9px] font-semibold text-white/50 uppercase tracking-widest">Rank</span>
+              {/* Rank Badge */}
+              <div className="absolute top-4 right-4 w-16 h-16 rounded-2xl bg-zinc-950/85 backdrop-blur-md border border-white/20 flex flex-col items-center justify-center shadow-lg z-20">
+                <span className="text-lg font-bold text-white leading-none">#1</span>
+                <span className="text-[9px] font-semibold text-white/65 uppercase tracking-widest mt-0.5">Rank</span>
               </div>
             </motion.div>
 
@@ -804,24 +794,21 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
             {facilities.map((f, i) => (
               <motion.div
                 key={f.label}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ delay: i * 0.1 }}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.06 }}
                 viewport={{ once: true }}
-                className="group relative p-8 rounded-[2.5rem] bg-white dark:bg-zinc-950 border border-border/80 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center"
+                className="group relative p-6 rounded-2xl aims-glass-card hover:aims-glass-card-hover flex flex-col items-center text-center"
               >
-                <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary group-hover:scale-110 transition-all duration-500">
-                  <f.icon size={28} className="text-primary group-hover:text-white transition-colors" />
+                <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/15 flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
+                  <f.icon size={22} className="text-primary group-hover:text-primary-foreground transition-colors" />
                 </div>
-                <h4 className="text-xl font-bold text-foreground mb-2 tracking-tight group-hover:text-primary transition-colors">{f.label}</h4>
-                <p className="text-xs font-bold text-primary/60 uppercase tracking-widest">{f.count}</p>
-
-                {/* Decorative depth element */}
-                <div className="absolute inset-0 rounded-[2.5rem] border-2 border-primary/0 group-hover:border-primary/10 transition-all duration-500 pointer-events-none" />
+                <h4 className="text-base font-bold text-foreground mb-1 tracking-tight">{f.label}</h4>
+                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{f.count}</p>
               </motion.div>
             ))}
           </div>
@@ -910,7 +897,7 @@ export default function HomePage() {
       {/* ─── FACULTY PREVIEW ───────────────────────────────────── */}
       <section className="py-20 relative bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-20">
+          <div className="text-center mb-14 flex flex-col items-center">
             <SectionLabel>Mentorship</SectionLabel>
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground tracking-tight">Academic Leadership</h2>
           </div>
@@ -963,18 +950,18 @@ export default function HomePage() {
       <section className="py-20 bg-muted/30 relative overflow-hidden border-t border-border/50">
         <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-primary/5 blur-[100px] rounded-full -z-10" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
-              <SectionLabel>Infrastructure</SectionLabel>
-              <h2 className="text-4xl lg:text-5xl font-serif font-bold text-foreground tracking-tight mb-4">
-                Experience the AIMS platform.
+              <SectionLabel>Campus Updates</SectionLabel>
+              <h2 className="text-4xl lg:text-5xl font-serif font-bold text-foreground tracking-tight mb-3">
+                Latest Notices &amp; Circulars
               </h2>
-              <p className="text-lg text-foreground/70 dark:text-muted-foreground leading-relaxed">
-                Stay informed with the latest official announcements, exam schedules, and campus events.
+              <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+                Stay informed with official announcements, exam schedules, and campus events.
               </p>
             </div>
-            <div className="flex items-center gap-3 bg-background px-5 py-2.5 rounded-xl border border-border/50 shadow-sm">
-              <div className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)] animate-pulse" />
+            <div className="inline-flex items-center gap-2.5 bg-card px-4 py-2 rounded-xl border border-border shadow-xs self-start md:self-auto">
+              <div className="w-2 h-2 rounded-full bg-emerald-500" />
               <span className="text-xs font-semibold text-foreground">Live Feed Active</span>
             </div>
           </div>
@@ -1028,33 +1015,31 @@ export default function HomePage() {
       <section className="py-20 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
+            initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="relative rounded-[2.5rem] overflow-hidden aims-glass-card dark bg-black/80 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)] p-12 md:p-20 text-center"
+            className="relative rounded-3xl overflow-hidden bg-zinc-950 border border-white/10 shadow-2xl p-10 md:p-16 text-center"
           >
-            {/* Background decorative elements */}
-            <div className="absolute inset-0 bg-gradient-to-t from-transparent to-white/5 pointer-events-none" />
-            <div className="absolute -bottom-48 left-1/2 -translate-x-1/2 w-[600px] h-96 bg-primary/20 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-transparent to-white/[0.04] pointer-events-none" />
 
-            <div className="relative z-10 max-w-3xl mx-auto">
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-6 tracking-tight leading-tight">
+            <div className="relative z-10 max-w-2xl mx-auto">
+              <h2 className="text-3xl md:text-5xl font-serif font-bold text-white mb-5 tracking-tight leading-tight">
                 Experience the AIMS Platform
               </h2>
-              <p className="text-lg text-slate-400 mb-10 leading-relaxed max-w-2xl mx-auto font-medium">
+              <p className="text-base sm:text-lg text-zinc-400 mb-9 leading-relaxed">
                 A unified digital space designed exclusively for the students and faculty
                 of the IT Block, UGIP Kashipur.
               </p>
-              <div className="flex flex-wrap gap-4 justify-center">
+              <div className="flex flex-wrap gap-3 justify-center">
                 <Link
                   href="/login"
-                  className="px-8 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm shadow-lg shadow-primary/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 transition-all"
+                  className="px-7 py-3 rounded-xl bg-white text-zinc-900 font-semibold text-sm shadow-lg hover:bg-zinc-100 transition-colors"
                 >
                   Access Portal
                 </Link>
                 <Link
                   href="/signup"
-                  className="px-8 py-3.5 rounded-xl aims-glass-card border border-white/20 bg-white/10 text-white font-semibold text-sm hover:bg-white/20 transition-all shadow-lg"
+                  className="px-7 py-3 rounded-xl border border-white/20 bg-white/10 text-white font-semibold text-sm hover:bg-white/15 transition-colors"
                 >
                   Create Account
                 </Link>
@@ -1067,11 +1052,11 @@ export default function HomePage() {
       {/* ─── MEET THE TEAM ─────────────────────────────────────── */}
       <section className="py-16 relative bg-muted/20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="text-center mb-20">
+          <div className="text-center mb-14 flex flex-col items-center">
             <SectionLabel>The Architects</SectionLabel>
-            <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground tracking-tighter mb-6">Minds Behind AIMS</h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto italic font-medium">
-              "Building the future of academic infrastructure, one line of code at a time."
+            <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground tracking-tight mb-4">Minds Behind AIMS</h2>
+            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto font-normal">
+              Building reliable digital academic infrastructure for UGIP Kashipur.
             </p>
           </div>
 
@@ -1156,38 +1141,37 @@ export default function HomePage() {
 
 function TeamMemberCard({ member, isLeader, roles, colors }: any) {
   return (
-    <div className={`relative rounded-[2.5rem] overflow-hidden aims-glass-card hover:aims-glass-card-hover h-full flex flex-col group`}>
-      <div className={`absolute top-0 left-0 w-full h-2 ${colors.accentBg} shadow-[0_0_20px_${colors.accentBg}] z-20`} />
+    <div className="relative rounded-2xl overflow-hidden aims-glass-card hover:aims-glass-card-hover h-full flex flex-col group">
+      <div className={`h-1.5 w-full ${colors.accentBg}`} />
 
-      {isLeader && (
-        <div className={`absolute top-6 left-6 w-12 h-12 rounded-2xl ${colors.accentBg} flex items-center justify-center shadow-xl z-20 transform rotate-12 transition-transform duration-500 group-hover:rotate-0`}>
-          <Crown size={22} className={colors.accentText} />
-        </div>
-      )}
-
-      <div className="p-8 pb-10 flex flex-col items-center flex-1">
-        <div className="relative mb-8">
-          <div className={`absolute inset-0 rounded-full bg-gradient-to-tr ${colors.gradient} blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 scale-150`} />
-          <div className={`relative w-36 h-36 rounded-full border-4 ${colors.border} group-hover:border-white overflow-hidden transition-all duration-500 group-hover:scale-105 shadow-2xl bg-muted`}>
-            <img src={`/assets/team/${member.data.image}`} alt={member.data.name} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
+      <div className="p-6 flex flex-col items-center flex-1">
+        <div className="relative mb-5">
+          <div className={`relative w-28 h-28 rounded-full border-2 ${colors.border} overflow-hidden transition-transform duration-300 group-hover:scale-105 shadow-md bg-muted`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/assets/team/${member.data.image}`} alt={member.data.name} className="w-full h-full object-cover" />
           </div>
+          {isLeader && (
+            <div className={`absolute -bottom-1 -right-1 w-8 h-8 rounded-full ${colors.accentBg} flex items-center justify-center shadow-md border-2 border-background`}>
+              <Crown size={14} className={colors.accentText} />
+            </div>
+          )}
         </div>
 
-        <h4 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors text-center">{member.data.name}</h4>
+        <h4 className="text-lg font-bold text-foreground mb-1.5 group-hover:text-primary transition-colors text-center">{member.data.name}</h4>
 
         {isLeader && (
-          <span className={`px-4 py-1 rounded-full ${colors.accentBg} ${colors.accentText} text-[10px] font-bold uppercase tracking-[0.2em] mb-6 shadow-lg shadow-black/10`}>
+          <span className={`px-3 py-0.5 rounded-full ${colors.badge} ${colors.badgeText} text-[10px] font-bold uppercase tracking-widest mb-4`}>
             Team Lead
           </span>
         )}
 
-        <div className="flex flex-wrap justify-center gap-2 mt-auto">
+        <div className="flex flex-wrap justify-center gap-1.5 mt-auto pt-3">
           {roles.map((role: string) => {
             const key = role.trim().toLowerCase().replace(/[-\s]/g, "");
             const RoleIcon = roleIconMap[key] || Award;
             return (
-              <div key={role} className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-muted/50 text-muted-foreground text-[10px] font-bold uppercase tracking-tighter border border-transparent group-hover:border-primary/20 group-hover:bg-primary/5 group-hover:text-primary transition-all">
-                <RoleIcon size={12} />
+              <div key={role} className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-muted/60 text-muted-foreground text-[10px] font-semibold uppercase tracking-wide border border-border/50">
+                <RoleIcon size={11} />
                 {role.trim()}
               </div>
             );

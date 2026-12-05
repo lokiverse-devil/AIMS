@@ -56,8 +56,8 @@ export function ITAchievers() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
         <div>
           <h3 className="text-3xl font-serif font-bold text-foreground flex items-center gap-3">
-            <Award size={28} className="text-primary" />
-            Our IT Alumini's Achivements
+            <Award size={26} className="text-primary" />
+            IT Alumni Ventures &amp; Achievements
           </h3>
           <p className="text-muted-foreground mt-2 font-medium">
             Celebrating the entrepreneurial spirit and industry success of our Information Technology alumni.
@@ -73,14 +73,11 @@ export function ITAchievers() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="rounded-[2.5rem] aims-glass-card shadow-lg border border-border/50 overflow-hidden relative"
+            className="rounded-3xl aims-glass-card shadow-md border border-border/80 overflow-hidden relative"
           >
-            {/* Background gradient element */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-
             <div className="grid lg:grid-cols-12 gap-0">
               {/* Company Details */}
-              <div className="lg:col-span-7 p-8 md:p-12 relative z-10">
+              <div className="lg:col-span-7 p-7 md:p-10 relative z-10">
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest mb-6">
                   <Building2 size={14} /> Entrepreneurial Venture
                 </div>
@@ -130,7 +127,7 @@ export function ITAchievers() {
               </div>
 
               {/* Members */}
-              <div className="lg:col-span-5 bg-muted/10 p-8 md:p-12 border-t lg:border-t-0 lg:border-l border-border/50 flex flex-col justify-center">
+              <div className="lg:col-span-5 bg-muted/20 p-7 md:p-10 border-t lg:border-t-0 lg:border-l border-border/70 flex flex-col justify-center">
                 <h5 className="text-sm font-bold uppercase tracking-widest text-muted-foreground mb-8 flex items-center gap-2">
                   <Crown size={16} className="text-primary" /> Key Members
                 </h5>

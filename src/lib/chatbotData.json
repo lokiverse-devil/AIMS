@@ -7,6 +7,7 @@
         "hi",
         "hey",
         "good morning",
+        "good afternoon",
         "good evening",
         "namaste",
         "help",
@@ -19,24 +20,33 @@
       "id": "id_card",
       "keywords": [
         "id card",
+        "identity card",
+        "digital id",
+        "digital id card",
+        "student id",
+        "student id card",
         "id card issue",
         "id card lost",
         "id card replace",
         "id card photo",
         "id card verification",
-        "where do i get my id card"
+        "where do i get my id card",
+        "how to get id card"
       ],
-      "question": "Where do I get my ID card?",
-      "answer": "You can get your ID card from the Digital ID CARD Section in the student dashboard by uploading your photo."
+      "question": "How do I get my digital ID card?",
+      "answer": "Your Digital Identity Card is accessible through the Student Dashboard under the Digital ID Card section. Upload your profile photograph to preview the card displaying your roll number, branch, and academic details, and download a verified PDF copy.",
+      "link": "/login",
+      "linkLabel": "Access Digital ID Card"
     },
     {
       "id": "cse_lab",
       "keywords": [
         "cse lab",
+        "cse laboratory",
         "computer science lab",
+        "computer lab",
         "lab a",
-        "lab b",
-        "computer lab"
+        "lab b"
       ],
       "question": "Where is the CSE Lab?",
       "answer": "The CSE Laboratory is situated on the Ground Floor of the Academic IT Block. Upon entering the building, proceed straight ahead and the laboratory will be on your right-hand side.",
@@ -49,11 +59,11 @@
       "id": "it_lab",
       "keywords": [
         "it lab",
+        "it laboratory",
         "networking lab",
         "network lab",
         "it department lab",
-        "it computer lab",
-        "it laboratory"
+        "it computer lab"
       ],
       "question": "Where is the IT Lab?",
       "answer": "The IT Laboratory is located on the 3rd Floor of the Academic IT Block. From the main entrance, proceed straight and ascend the staircase. The laboratory is situated on the left-hand side upon reaching the 3rd Floor.",
@@ -66,9 +76,10 @@
       "id": "elex_lab",
       "keywords": [
         "elex lab",
+        "elex laboratory",
         "electronics lab",
         "electronic lab",
-        "elex department"
+        "electronics laboratory"
       ],
       "question": "Where is the Electronics Lab?",
       "answer": "The Electronics Laboratory is located on the 1st Floor of the Academic IT Block. From the main entrance, take the left staircase, turn left, and proceed straight ahead. The laboratory will be on your right-hand side.",
@@ -95,13 +106,16 @@
       "id": "cse_hod",
       "keywords": [
         "cse hod",
-        "who is cse hod",
-        "cse head",
-        "computer science head",
-        "head of cse",
         "hod cse",
+        "who is cse hod",
+        "who is hod of cse",
+        "cse head",
+        "head of cse",
+        "computer science head",
+        "computer science hod",
         "cse hod name",
-        "cse hod cabin"
+        "cse hod cabin",
+        "manmohan"
       ],
       "question": "Who is the Head of the CSE Department?",
       "answer": "The Head of Department for Computer Science and Engineering is Mr. Manmohan. His cabin is located on the Ground Floor of the Academic IT Block, on the left-hand side from the main entrance, in the second room.",
@@ -114,16 +128,20 @@
       "id": "it_hod",
       "keywords": [
         "it hod",
-        "who is it hod",
-        "it head",
-        "information technology head",
-        "head of it",
         "hod it",
+        "who is it hod",
+        "who is hod of it",
+        "it head",
+        "head of it",
+        "information technology head",
+        "information technology hod",
         "it hod name",
-        "it hod cabin"
+        "it hod cabin",
+        "jagdish chandra pandey",
+        "jagdhish chandra pandey"
       ],
       "question": "Who is the Head of the IT Department?",
-      "answer": "The Head of Department for Information Technology is Mr. Jagdhish Chandra Pandey. His cabin is located on the Ground Floor of the Academic IT Block, on the right-hand side from the main entrance.",
+      "answer": "The Head of Department for Information Technology is Mr. Jagdish Chandra Pandey. His cabin is located on the Ground Floor of the Academic IT Block, on the right-hand side from the main entrance.",
       "video": "hod_it.mp4",
       "videoLabel": "Watch Navigation to IT HOD Cabin",
       "link": "/branches/it",
@@ -133,14 +151,16 @@
       "id": "elex_hod",
       "keywords": [
         "elex hod",
+        "hod elex",
         "who is elex hod",
+        "who is hod of elex",
         "electronics head",
         "electronics hod",
         "head of elex",
-        "hod elex",
+        "head of electronics",
         "electronics hod name",
         "elex hod cabin",
-        "Where do i get my ID CARD"
+        "manoj rikhari"
       ],
       "question": "Who is the Head of the ELEX Department?",
       "answer": "The Head of Department for Electronics Engineering is Mr. Manoj Rikhari. His cabin is situated on the 1st Floor of the Academic IT Block. From the main entrance, take the left staircase and proceed straight ahead; the cabin will be directly in front of you.",
@@ -152,17 +172,23 @@
     {
       "id": "cse_lecturers",
       "keywords": [
-        "cse lecturers",
         "cse faculty",
+        "faculty cse",
+        "cse faculty members",
+        "cse lecturers",
         "cse teachers",
         "cse teachers list",
         "who are cse lecturers",
+        "who are cse faculty",
         "cse lecturers information",
         "cse lecturer cabin",
+        "cse faculty cabin",
         "cse staff room",
         "cse lecturer office",
         "cse cabin",
-        "cse professor"
+        "cse professor",
+        "virendra dharamshaktu",
+        "neeraj arya"
       ],
       "question": "Who are the CSE Faculty Members?",
       "answer": "The faculty members of the Computer Science and Engineering department are Mr. Virendra Dharamshaktu and Mr. Neeraj Arya. Their staff cabin is located on the Ground Floor of the Academic IT Block, on the left-hand side from the main entrance, in the second room — adjacent to the HOD cabin.",
@@ -174,17 +200,23 @@
     {
       "id": "it_lecturers",
       "keywords": [
-        "it lecturers",
         "it faculty",
+        "faculty it",
+        "it faculty members",
+        "it lecturers",
         "it teachers",
         "it teachers list",
         "who are it lecturers",
+        "who are it faculty",
         "it lecturers information",
         "it lecturer cabin",
+        "it faculty cabin",
         "it staff room",
         "it lecturer office",
         "it cabin",
-        "it professor"
+        "it professor",
+        "neha bohra",
+        "ashok kumar"
       ],
       "question": "Who are the IT Faculty Members?",
       "answer": "The faculty members of the Information Technology department are Ms. Neha Bohra and Mr. Ashok Kumar. Their staff cabin is located on the Ground Floor of the Academic IT Block, on the left-hand side from the main entrance, in the third room.",
@@ -196,17 +228,24 @@
     {
       "id": "elex_lecturers",
       "keywords": [
-        "elex lecturers",
         "elex faculty",
+        "faculty elex",
+        "electronics faculty",
+        "elex faculty members",
+        "elex lecturers",
         "electronics lecturers",
         "elex teachers",
         "elex teachers list",
         "who are elex lecturers",
+        "who are elex faculty",
         "elex lecturer cabin",
+        "elex faculty cabin",
         "elex staff room",
         "elex lecturer office",
         "elex cabin",
-        "elex professor"
+        "elex professor",
+        "pankaj kumar",
+        "rashid"
       ],
       "question": "Who are the ELEX Faculty Members?",
       "answer": "The faculty members of the Electronics Engineering department are Mr. Pankaj Kumar and Mr. Rashid. Their cabins are located on the 1st Floor of the Academic IT Block. From the main entrance, take the left staircase and proceed to the left; the second and third rooms are the faculty cabins.",
@@ -226,7 +265,7 @@
         "2nd year classroom",
         "3rd year classroom",
         "class room",
-        "room",
+        "which room",
         "first year classroom",
         "1 year classroom",
         "1st year classroom",
@@ -242,7 +281,7 @@
         "3 year class"
       ],
       "question": "Where are the classrooms located?",
-      "answer": "Classrooms are distributed by department and year. Contact your HOD and department teachers for more information. First year Classes are held in the Academic Block 1 , Please visit the Academic Block 1 to know more."
+      "answer": "Classrooms are distributed by department and year. Contact your HOD and department teachers for more information. First year classes are held in Academic Block 1. Please visit Academic Block 1 to know more."
     },
     {
       "id": "lab_count",
@@ -252,16 +291,19 @@
         "number of labs",
         "labs count",
         "all labs",
+        "labs list",
         "labs"
       ],
       "question": "How many laboratories are there?",
-      "answer": "There are 6 laboratories within the Academic IT Block, including CSE LAB, IT LAB 1, IT LAB 2, Two Electronics Labs, an IoT Lab."
+      "answer": "There are 6 laboratories within the Academic IT Block, including CSE Lab, IT Lab 1, IT Lab 2, two Electronics Labs, and an IoT Lab."
     },
     {
       "id": "timetable",
       "keywords": [
         "timetable",
-        "schedule", 
+        "time table",
+        "class schedule",
+        "schedule",
         "timing",
         "class timing"
       ],
@@ -275,6 +317,7 @@
       "keywords": [
         "marks",
         "unit test",
+        "unit test marks",
         "test marks",
         "grades",
         "score"
@@ -288,9 +331,11 @@
       "id": "semester_result",
       "keywords": [
         "semester result",
+        "semester results",
         "exam result",
         "university result",
-        "board result"
+        "board result",
+        "ubter result"
       ],
       "question": "Where can I view my semester exam results?",
       "answer": "Official semester marksheets are issued and maintained by the University Portal. Navigate to the Semester Results section in your Student Dashboard for a direct link to the official UBTER result portal.",
@@ -301,11 +346,12 @@
       "id": "complaint",
       "keywords": [
         "complaint",
+        "complaints",
         "ticket",
-        "issue",
-        "report",
+        "raise ticket",
+        "report issue",
         "problem",
-        "wifi",
+        "wifi issue",
         "projector"
       ],
       "question": "How do I raise a complaint?",
@@ -317,9 +363,12 @@
       "id": "resources",
       "keywords": [
         "resource",
+        "resources",
+        "study material",
+        "study materials",
         "notes",
         "pdf",
-        "study material",
+        "syllabus",
         "lab manual"
       ],
       "question": "Where can I find study resources?",
@@ -328,28 +377,18 @@
       "linkLabel": "Go to Student Dashboard"
     },
     {
-      "id": "id_card",
-      "keywords": [
-        "id card",
-        "identity card",
-        "digital id",
-        "student id"
-      ],
-      "question": "How do I get my digital ID card?",
-      "answer": "Your Digital Identity Card is accessible through the Student Dashboard under the ID Card section. You may upload your profile photograph, preview the card displaying your roll number, branch, and academic details, and download a verified PDF copy.",
-      "link": "/login",
-      "linkLabel": "Access Digital ID Card"
-    },
-    {
       "id": "departments",
       "keywords": [
-        "branch",
-        "department",
-        "cse",
-        "it",
-        "elex",
+        "branches",
+        "which branches",
+        "departments",
+        "which departments",
         "engineering branches",
-        "show"
+        "it block departments",
+        "cse department",
+        "it department",
+        "elex department",
+        "electronics department"
       ],
       "question": "Which departments are in the IT Block?",
       "answer": "The Academic IT Block houses three engineering departments: Computer Science and Engineering with 480 students, Information Technology with 360 students, and Electronics Engineering with 320 students. Each department is equipped with dedicated laboratories, faculty staff, and an HOD cabin.",
@@ -360,9 +399,10 @@
       "id": "signup",
       "keywords": [
         "signup",
+        "sign up",
         "register",
         "create account",
-        "join",
+        "join aims",
         "new account"
       ],
       "question": "How do I create an AIMS account?",
@@ -374,9 +414,10 @@
       "id": "notice",
       "keywords": [
         "notice",
+        "notices",
         "announcement",
+        "announcements",
         "news",
-        "update",
         "circular"
       ],
       "question": "Where can I find notices and announcements?",

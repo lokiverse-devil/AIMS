@@ -42,13 +42,13 @@ const sidebarItems = [
 ];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 10 },
   visible: { 
     opacity: 1, 
     y: 0, 
     transition: { 
-      duration: 0.8, 
-      ease: [0.22, 1, 0.36, 1] as any 
+      duration: 0.24, 
+      ease: [0.16, 1, 0.3, 1] as any 
     } 
   }
 };
@@ -1598,129 +1598,123 @@ export default function TeacherDashboard() {
 
   return (
     <div className="min-h-screen bg-background flex selection:bg-primary/20">
-      {/* Background Decor */}
+      {/* Subtle Ambient Background */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute -top-1/4 -right-1/4 w-[600px] h-[600px] rounded-full bg-primary/5 blur-[120px]" />
-        <div className="absolute -bottom-1/4 -left-1/4 w-[500px] h-[500px] rounded-full bg-accent/10 blur-[100px]" />
+        <div className="absolute -top-1/4 -right-1/4 w-[520px] h-[520px] rounded-full bg-primary/[0.04] blur-[120px]" />
       </div>
 
+      {/* Mobile Sidebar Scrim */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/45 backdrop-blur-xs lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
       {/* Sidebar */}
-      <aside className={`fixed inset-y-0 left-0 z-50 w-72 bg-white dark:bg-black rounded-r-3xl my-4 ml-4 flex flex-col transition-all duration-300 border border-border/80 lg:translate-x-0 ${sidebarOpen?"translate-x-0 shadow-2xl":"-translate-x-full"}`}>
+      <aside className={`fixed inset-y-0 left-0 z-50 w-72 bg-card/95 backdrop-blur-xl rounded-2xl my-3 ml-3 flex flex-col transition-transform duration-300 border border-border shadow-lg lg:translate-x-0 ${sidebarOpen?"translate-x-0":"-translate-x-[110%]"}`}>
         {/* Logo */}
-        <div className="flex items-center gap-2">
-          <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center overflow-hidden border border-primary/20 shadow-sm">
+        <div className="h-18 flex items-center gap-3 px-5 border-b border-border/60">
+          <div className="w-9 h-9 rounded-xl bg-white flex items-center justify-center overflow-hidden border border-border shadow-xs flex-shrink-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/assets/college/logo.png" alt="AIMS Logo" className="w-full h-full object-contain" />
           </div>
           <div className="flex flex-col">
-            <span className="font-bold text-base tracking-tight text-foreground">AIMS TEACHER</span>
-            <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold opacity-70">Faculty Portal</span>
+            <span className="font-serif font-bold text-base tracking-tight text-foreground">AIMS Faculty</span>
+            <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">Teacher Hub</span>
           </div>
-          <button onClick={()=>setSidebarOpen(false)} className="ml-auto lg:hidden p-2 rounded-lg hover:bg-accent text-muted-foreground transition-colors"><X size={18}/></button>
+          <button onClick={()=>setSidebarOpen(false)} className="ml-auto lg:hidden p-1.5 rounded-lg hover:bg-accent text-muted-foreground transition-colors"><X size={18}/></button>
         </div>
 
         {/* User profile card in sidebar */}
-        <div className="mx-4 mt-6 mb-4 p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-border/40 shadow-sm relative overflow-hidden group text-center sm:text-left">
-          <div className="absolute top-0 right-0 w-24 h-24 bg-primary/10 rounded-full blur-2xl -mr-8 -mt-8 group-hover:bg-primary/20 transition-colors" />
+        <div className="mx-3.5 mt-4 mb-3 p-3.5 rounded-xl bg-muted/50 border border-border/60 relative overflow-hidden">
           <div className="flex items-center gap-3 relative z-10">
-            <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 flex-shrink-0 overflow-hidden">
+            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 flex-shrink-0 overflow-hidden">
               {teacher.photo_url ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={teacher.photo_url} alt="Profile" className="w-full h-full object-cover" />
               ) : (
                 <span className="text-sm font-bold text-primary">{teacher.initials}</span>
               )}
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-bold text-foreground truncate">{teacher.name}</p>
-              <p className="text-[10px] text-muted-foreground/80 font-medium">{teacher.designation}</p>
+              <p className="text-sm font-semibold text-foreground truncate">{teacher.name}</p>
+              <p className="text-[11px] text-muted-foreground truncate">{teacher.designation}</p>
             </div>
           </div>
-          <div className="mt-4 flex flex-wrap gap-1.5 relative z-10">
-            <span className="text-[9px] px-2 py-0.5 rounded-full bg-primary/15 text-primary font-bold border border-primary/10">{teacher.department} Dept</span>
-            <span className="text-[9px] px-2 py-0.5 rounded-full bg-accent/10 text-accent-foreground font-bold border border-accent/10">{teacher.subjects.length} Subjects</span>
+          <div className="mt-3 flex flex-wrap gap-1.5 relative z-10">
+            <span className="text-[10px] px-2 py-0.5 rounded-md bg-primary/10 text-primary font-semibold">{teacher.department}</span>
+            <span className="text-[10px] px-2 py-0.5 rounded-md bg-background text-muted-foreground font-medium border border-border/60">{teacher.subjects.length} Subjects</span>
           </div>
         </div>
 
-        <nav className="flex-1 px-4 py-4 space-y-1.5 overflow-y-auto scrollbar-hide">
-          {sidebarItems.map((item, idx) => (
-            <motion.button
+        <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto scrollbar-hide">
+          {sidebarItems.map((item) => (
+            <button
               key={item.id}
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: idx * 0.03 }}
               onClick={() => handleSectionChange(item.id)}
-              className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold transition-all relative group ${
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors relative group ${
                 activeSection === item.id
-                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                  : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
+                  ? "bg-primary text-primary-foreground shadow-xs"
+                  : "text-muted-foreground hover:text-foreground hover:bg-accent/60"
               }`}
             >
-              <div className="flex items-center gap-3.5">
-                <item.icon
-                  size={18}
-                  className={`${
-                    activeSection === item.id
-                      ? ""
-                      : "group-hover:scale-110 transition-transform"
-                  }`}
-                />
+              <div className="flex items-center gap-3">
+                <item.icon size={17} />
                 {item.label}
               </div>
               {badges[item.id] > 0 && (
-                <span className="w-5 h-5 rounded-full bg-red-500 text-[10px] font-bold text-white flex items-center justify-center shadow-lg shadow-red-500/30 animate-pulse">
+                <span className="w-5 h-5 rounded-full bg-red-500 text-[10px] font-bold text-white flex items-center justify-center">
                   {badges[item.id]}
                 </span>
               )}
-              {activeSection===item.id && (
-                <motion.div layoutId="active-pill" className="absolute left-0 w-1 h-6 bg-white rounded-full ml-1.5" />
-              )}
-            </motion.button>
+            </button>
           ))}
         </nav>
 
-        <div className="px-4 pb-6 space-y-1.5 mt-auto border-t border-border/40 pt-4">
-          <Link href="/" className="w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold text-muted-foreground hover:text-foreground hover:bg-accent/40 transition-all">
-            <Home size={18}/>Back to Home
+        <div className="px-3 pb-4 space-y-1 mt-auto border-t border-border/60 pt-3">
+          <Link href="/" className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors">
+            <Home size={17}/>Back to Home
           </Link>
           <button onClick={async()=>{const{logoutUser}=await import("@/api/auth");await logoutUser();router.push("/login");}}
-            className="w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold text-red-500 hover:bg-red-500/5 transition-all">
-            <LogOut size={18}/>Logout
+            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors">
+            <LogOut size={17}/>Logout
           </button>
         </div>
       </aside>
 
-      <div className="flex-1 lg:ml-80 flex flex-col min-h-screen relative z-10">
-        <header className="h-20 bg-white dark:bg-black mx-4 mt-4 rounded-2xl sticky top-4 z-30 flex items-center px-6 gap-4 shadow-md border border-border/80">
-          <button className="lg:hidden w-10 h-10 rounded-xl border border-border/50 flex items-center justify-center bg-card/50" onClick={()=>setSidebarOpen(true)}><Menu size={20}/></button>
+      <div className="flex-1 lg:ml-[18.75rem] flex flex-col min-h-screen relative z-10">
+        <header className="h-16 bg-card/90 backdrop-blur-xl mx-3 sm:mx-5 mt-3 rounded-2xl sticky top-3 z-30 flex items-center px-4 sm:px-6 gap-4 shadow-xs border border-border">
+          <button className="lg:hidden w-9 h-9 rounded-xl border border-border flex items-center justify-center bg-background" onClick={()=>setSidebarOpen(true)} aria-label="Open menu"><Menu size={18}/></button>
           
-          <div className="flex-1">
-            <p className="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-0.5 opacity-80">Faculty Control</p>
-            <h1 className="text-xl font-bold text-foreground tracking-tight">
+          <div className="flex-1 min-w-0">
+            <p className="text-[10px] font-semibold text-primary uppercase tracking-[0.18em]">Faculty Control</p>
+            <h1 className="text-lg font-bold text-foreground tracking-tight truncate">
               {sidebarItems.find(i=>i.id===activeSection)?.label || "Welcome"}
             </h1>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-2 p-1 rounded-xl bg-muted/60 border border-border/50">
-              <ThemeToggle />
-            </div>
-            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center border border-border/50 shadow-sm ring-1 ring-primary/10 overflow-hidden">
+          <div className="flex items-center gap-2.5">
+            <ThemeToggle />
+            <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center border border-border shadow-xs overflow-hidden">
               {teacher.photo_url ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={teacher.photo_url} alt="Profile" className="w-full h-full object-cover" />
               ) : (
-                <span className="text-sm font-bold text-primary">{teacher.initials}</span>
+                <span className="text-xs font-bold text-primary">{teacher.initials}</span>
               )}
             </div>
           </div>
         </header>
-        <main className="flex-1 p-6 lg:p-8">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">
           <AnimatePresence mode="wait">
             <motion.div 
               key={activeSection}
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              exit={{ opacity: 0, y: -10 }}
-              className="max-w-6xl mx-auto"
+              exit={{ opacity: 0, y: -6 }}
+              className="max-w-5xl mx-auto"
             >
               {sections[activeSection]}
             </motion.div>
